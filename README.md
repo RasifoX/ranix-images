@@ -13,15 +13,15 @@ needed; QEMU's default card (Intel e1000) and virtio-net both work.
 
 Linux:
 
-    qemu-system-x86_64 -accel kvm -accel tcg -cpu max -m 1G -smp 2 -cdrom ranix-try-0.9.3-2-x86_64.iso -nographic
+    qemu-system-x86_64 -accel kvm -accel tcg -cpu max -m 1G -smp 2 -cdrom ranix-try-0.9.3-3-x86_64.iso -nographic
 
 macOS (`brew install qemu`):
 
-    qemu-system-x86_64 -accel hvf -accel tcg -cpu max -m 1G -smp 2 -cdrom ranix-try-0.9.3-2-x86_64.iso -nographic
+    qemu-system-x86_64 -accel hvf -accel tcg -cpu max -m 1G -smp 2 -cdrom ranix-try-0.9.3-3-x86_64.iso -nographic
 
 Windows (PowerShell, QEMU from qemu.org):
 
-    & "C:\Program Files\qemu\qemu-system-x86_64.exe" -accel tcg -cpu max -m 1G -smp 2 -cdrom ranix-try-0.9.3-2-x86_64.iso -nographic
+    & "C:\Program Files\qemu\qemu-system-x86_64.exe" -accel tcg -cpu max -m 1G -smp 2 -cdrom ranix-try-0.9.3-3-x86_64.iso -nographic
 
 It boots to a shell in about 15 seconds (a five-second boot menu first).
 Leave with `poweroff` (or `reboot`); if QEMU hangs, press Ctrl-A then X.
@@ -33,11 +33,13 @@ under Ventoy's normal mode); and Ranix with the Turkish Q keyboard (at the
 shell: `echo tr > /sys/kernel/keymap`). It needs a 64-bit (x86_64) CPU; on a
 32-bit one the menu says so. Wired network works on Intel e1000 cards,
 virtio and Realtek RTL8168H; the RTL8168G, GU, D and E families are new in
-0.9.3-2 and not yet seen on real cards: please report what you get.
+0.9.3-2 and not yet seen on real cards: please report what you get. A
+keyboard on USB 1.1 (UHCI) does not work on some older boards yet; if yours
+does not, the line from `dmesg | grep uhci` tells us why.
 
 ## What works, what does not
 
-- Works: bash, `uname -a`, `python3`, `curl`/`wget`, `strace`, Debian's `dpkg`
+- Works: bash, `uname -a`, `python3`, `curl`/`wget`, `strace`, `clear`, Debian's `dpkg`
   and `apt-get` (a small local demo repository only), Alpine's `apk.static`
   (packages from the network).
 - Network: DHCP and IPv6 come up by themselves on QEMU's user network.
