@@ -1,67 +1,50 @@
 # Ranix images
 
-Bootable images of [Ranix](https://github.com/RasifoX/ranix), a kernel written
-from scratch that runs Linux programs. This repository holds the images and
-the source of everything inside them; the kernel itself lives in its own
-repository and is not changed by anything here.
+Images that start [Ranix](https://github.com/RasifoX/ranix), a kernel that runs
+Linux programs, without installing anything by hand. The kernel has its own
+repository; this one holds the images and the sources of what is in them.
 
-## Try it
+| Image | What it is | Newest |
+|---|---|---|
+| Try image | A command line in a virtual machine or from a USB stick. Installs nothing. | [0.9.5](https://github.com/RasifoX/ranix-images/releases/tag/ranix-try-0.9.5) |
+| Debian | Debian 13 with apt and systemd, no desktop. | [2026.12.30](https://github.com/RasifoX/ranix-images/releases/tag/debian-ranix-headless-2026.12.30) |
+| Arch Linux | Arch with pacman and systemd, no desktop. | [2026.12.30](https://github.com/RasifoX/ranix-images/releases/tag/arch-ranix-2026.12.30) |
 
-Download the ISO from the [Releases](https://github.com/RasifoX/ranix-images/releases)
-page, check it against `SHA256SUMS`, and boot it in QEMU. No network flag is
-needed; QEMU's default card (Intel e1000) and virtio-net both work.
+For a desktop, see [StazOS](https://github.com/stazlabs/stazos).
+
+Ranix is experimental. Do not keep the only copy of anything on it.
+
+## Start the try image
+
+Download the ISO and `SHA256SUMS`, check them (`sha256sum -c --ignore-missing SHA256SUMS`), then:
 
 Linux:
 
-    qemu-system-x86_64 -accel kvm -accel tcg -cpu max -m 1G -smp 2 -cdrom ranix-try-0.9.3-3-x86_64.iso -nographic
+    qemu-system-x86_64 -accel kvm -accel tcg -cpu max -m 1G -smp 2 -cdrom ranix-try-0.9.5-x86_64.iso
 
 macOS (`brew install qemu`):
 
-    qemu-system-x86_64 -accel hvf -accel tcg -cpu max -m 1G -smp 2 -cdrom ranix-try-0.9.3-3-x86_64.iso -nographic
+    qemu-system-x86_64 -accel hvf -accel tcg -cpu max -m 1G -smp 2 -cdrom ranix-try-0.9.5-x86_64.iso
 
 Windows (PowerShell, QEMU from qemu.org):
 
-    & "C:\Program Files\qemu\qemu-system-x86_64.exe" -accel tcg -cpu max -m 1G -smp 2 -cdrom ranix-try-0.9.3-3-x86_64.iso -nographic
+    & "C:\Program Files\qemu\qemu-system-x86_64.exe" -accel tcg -cpu max -m 1G -smp 2 -cdrom ranix-try-0.9.5-x86_64.iso
 
-It boots to a shell in about 15 seconds (a five-second boot menu first).
-Leave with `poweroff` (or `reboot`); if QEMU hangs, press Ctrl-A then X.
+Add `-nographic` to stay in the terminal. Type `doom` for the game (it needs
+the window), `poweroff` to leave.
 
-On a real PC: write the ISO to a USB stick (`dd`, Rufus in DD mode, or
-Ventoy) and boot from it. The boot menu has three entries: Ranix; Ranix in
-text mode, which GRUB picks by itself when the screen mode cannot be set (as
-under Ventoy's normal mode); and Ranix with the Turkish Q keyboard (at the
-shell: `echo tr > /sys/kernel/keymap`). It needs a 64-bit (x86_64) CPU; on a
-32-bit one the menu says so. Wired network works on Intel e1000 cards,
-virtio and Realtek RTL8168H; the RTL8168G, GU, D and E families are new in
-0.9.3-2 and not yet seen on real cards: please report what you get. A
-keyboard on USB 1.1 (UHCI) does not work on some older boards yet; if yours
-does not, the line from `dmesg | grep uhci` tells us why.
+On a real PC, write the ISO to a USB stick with `dd` or Rufus in DD mode, or
+copy it onto a Ventoy stick. It needs a 64-bit (x86_64) processor and Secure
+Boot off. The boot menu also has a text mode and a Turkish Q keyboard.
 
-## What works, what does not
+The Debian and Arch images are disk images: how to start them, and what was
+tested, is on each release's page. Ventoy does not work for those two.
 
-- Works: bash, `uname -a`, `python3`, `curl`/`wget`, `strace`, `clear`, Debian's `dpkg`
-  and `apt-get` (a small local demo repository only), Alpine's `apk.static`
-  (packages from the network).
-- Network: DHCP and IPv6 come up by themselves on QEMU's user network.
-- Not in this image: a desktop (serial console only), the Arch Linux tree
-  (`pacman`).
-- Tested on BIOS and UEFI (QEMU edk2), and by testers on real BIOS PCs
-  (2009 to 2016 laptops and desktops); not yet on a real UEFI machine.
-- The root and test accounts are locked; nothing listens on the network.
+## Sources and licences
 
-## What is inside, and its source
+The kernel and Ranix's own programs are under the EUPL-1.2. The other programs
+keep their own licences (GPL, LGPL, MIT, Apache-2.0 and others), and every
+release carries their source next to the image. `SHA256SUMS` is signed with the
+Ranix release key, 5BF9DE75BF21A609.
 
-The kernel and Ranix's own programs are Ranix (EUPL-1.2). The image also
-carries third-party programs, each under its own licence (GPL, LGPL, MIT,
-Apache-2.0 and others). Every release attaches, next to the ISO:
-
-- `ranix-<version>.tar.xz`: the Ranix source the image was built from.
-- `LICENSES-third-party.tar`: the licence texts of those programs.
-- `sources-third-party.tar`: the source of every third-party package in
-  the image (Debian source packages, Alpine aports and their upstream files,
-  the upstream tarballs of the programs built from source, and GRUB, the
-  boot loader), with `MANIFEST.tsv` naming each binary package and its
-  source.
-
-Bug reports are welcome in the [kernel repository](https://github.com/RasifoX/ranix/issues);
-people whose reports get fixed are thanked in its `THANKS.md`.
+Something does not work? Tell us in the [kernel repository](https://github.com/RasifoX/ranix/issues).
